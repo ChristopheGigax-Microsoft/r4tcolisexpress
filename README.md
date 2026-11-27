@@ -2,6 +2,30 @@
 
 https://www.r4tcolisexpress.com/
 
+## Starter Terraform
+
+Le dossier [`infra`](./infra/), basé sur le [starter blue-octopus](https://github.com/damienaicheh/blue-octopus),
+déploie le groupe `r4t-clxp`, une capacité Fabric F4, le workspace et la base
+SQL **R4TColisExpress**. Le schéma et les données sont à charger séparément.
+
+**Prérequis :** Terraform >= 1.8 et une connexion Azure CLI dans le tenant
+de la capacité, avec les [autorisations Fabric](https://microsoft.github.io/terraform-provider-fabric/guides/auth_app_reg_user/) nécessaires.
+
+Depuis la racine du dépôt :
+
+```bash
+terraform -chdir=infra init
+terraform -chdir=infra validate
+terraform -chdir=infra test
+terraform -chdir=infra plan -out=fabric.tfplan
+# Vérifier le plan avant de l'appliquer.
+terraform -chdir=infra apply fabric.tfplan
+terraform -chdir=infra output
+```
+
+Les tests sont simulés, sans création de ressources. **La capacité F4 est
+facturée tant qu'elle est active.**
+
 ## Préparez le terrain. À vous de créer.
 
 Bienvenue au hackathon Ready4Tech. Suivez ce parcours pour créer votre
@@ -80,6 +104,20 @@ Un espace dédié pour rassembler la base SQL et les éléments de votre équipe
 
 Créez une **base de données SQL dans Fabric**, directement dans votre nouveau
 workspace.
+
+**Avec Terraform :** après déploiement, ouvrir **R4TColisExpress** dans
+l'éditeur SQL Fabric ou récupérer la connexion pour SSMS :
+
+```bash
+terraform -chdir=infra output -raw fabric_sql_connection_string
+terraform -chdir=infra output -raw fabric_sql_database_name
+```
+
+Se connecter avec Microsoft Entra et le nom SQL retourné, qui peut différer
+du nom d'affichage. Vérifier l'accès avec
+`SELECT DB_NAME() AS database_name, 1 AS connection_ok;`.
+
+Pour une création manuelle sans Terraform :
 
 1. Dans le workspace, sélectionnez **New Item**.
 2. Recherchez et sélectionnez **SQL database**. Ne choisissez pas un
