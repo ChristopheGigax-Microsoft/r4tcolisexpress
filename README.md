@@ -140,11 +140,14 @@ Pour une création manuelle sans Terraform :
 **Les données du hackathon sont dans le fichier zip r4thackathonDataBootstrap.zip.**
 
 1. Téléchargez l’archive ZIP sur votre ordinateur.
-2. Extrayez les fichiers, vous devez avoir un fichier r4tcolisexpress.dacpac qui contient le schéma de données et 6 fichiers .sql contenant les generateurs de données
-3. Pour charger les données : dans votre workspace Fabric, sur la base de données SQL du point 3, cliquez sur **Open in** et sélectionnez **SQL Server Management Studio**
-4. SSMS vous demande la validation de connexion à la base SQL de Fabric, validez.
-5. Une fois votre base de donnée ouverte, cliquez droit sur le nom de la base et choisissez **Tasks** puis **Apply DACPAC**.
-6. Dans le Wizard sélectionnez **Dacpac**, et sélectionnez le fichier dacpac contenu dans le zip téléchargé.
+
+**Option A, pour comprendre les données**
+
+3. Extrayez les fichiers, vous devez avoir un fichier r4tcolisexpress.dacpac qui contient le schéma de données et 6 fichiers .sql contenant les generateurs de données
+4. Pour charger les données : dans votre workspace Fabric, sur la base de données SQL du point #3, cliquez sur **Open in** et sélectionnez **SQL Server Management Studio**
+5. SSMS vous demande la validation de connexion à la base SQL de Fabric, validez.
+6. Une fois votre base de donnée ouverte, cliquez droit sur le nom de la base et choisissez **Tasks** puis **Apply DACPAC**.
+7. Dans le Wizard sélectionnez **Dacpac**, et sélectionnez le fichier dacpac contenu dans le zip téléchargé.
 
 > Fichier dacpac
 >
@@ -183,7 +186,15 @@ Pour une création manuelle sans Terraform :
 **Résultat attendu :** 100 colis, 256 événements crées
 
 
+**Option B, pour aller vite**
 
+3. Extrayez les fichiers, vous devez avoir un fichier r4tcolisexpress.bacpac qui contient le schéma de données et les données
+4. Dans votre workspace Fabric, sur la base de données SQL du point #3, cliquez sur **Open in** et sélectionnez **SQL Server Management Studio**
+5. SSMS vous demande la validation de connexion à la base SQL de Fabric, validez.
+6. Une fois votre base de donnée ouverte, cliquez droit sur le nom de la base et choisissez **Tasks** puis **Apply BACPAC**.
+7. Dans le Wizard sélectionnez **Bacpac**, et sélectionnez le fichier bacpac contenu dans le zip téléchargé.
+
+**Résultat attendu :** 3300 colis, 9572 événements
 
 ---
 
