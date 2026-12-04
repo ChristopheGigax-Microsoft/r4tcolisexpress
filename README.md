@@ -3,48 +3,48 @@
 Welcome to the Ready4Tech hackathon. Follow this guide to create your
 Microsoft Fabric environment and prepare the challenge data.
 
-## Deploy the environments
+## Deploy the environment
 
-- Option 1: Deploy the Terraform
-- Option 2: Deploy manually via the Azure portal
+- [Option 1: Deploy with Terraform](#option-1-deploy-with-terraform)
+- [Option 2: Deploy manually via the Azure and Fabric portals](#option-2-deploy-manually-via-the-azure-and-fabric-portals)
 
-Then whatever method you choose, upload your data to the environment manually.
+Choose one deployment method. Once your environment is ready, continue to
+[Configure participant access](#configure-participant-access).
 
-### Option 1: Deploy the Terraform
+The Fabric capacity is billed while active. Plan to pause or delete it at the
+end of the hackathon.
 
-The [`infra`](./infra/) folder deploys the `r4t-clxp` resource group, an F4 Fabric capacity, the workspace, and the **R4TColisExpress** SQL database. The schema and data must be loaded separately.
+### Option 1: Deploy with Terraform
 
-**Prerequisites:** Terraform >= 1.8 and an Azure CLI session signed in to the
-capacity's tenant, with the required [Fabric permissions](https://microsoft.github.io/terraform-provider-fabric/guides/auth_app_reg_user/).
+The [`infra`](./infra/) folder deploys a dynamically named resource group
+(default prefix: `rg-dev-swc-r4t-clxp-`), an F4 Fabric capacity, the workspace,
+and the **R4TColisExpress** SQL database. The schema and data must be loaded
+separately.
+
+**Prerequisites:** Terraform >= 1.8 and < 2.0, and an Azure CLI session signed in
+to the capacity's tenant, with the required [Fabric permissions](https://microsoft.github.io/terraform-provider-fabric/guides/auth_app_reg_user/).
+Select the target subscription in Azure CLI before running the commands below.
 
 From the repository root:
 
 ```bash
+export TF_VAR_subscription_id="$(az account show --query id --output tsv)"
 terraform -chdir=infra init
 terraform -chdir=infra plan -out plan.out
 terraform -chdir=infra apply plan.out
 ```
 
-### Option 2: Deploy manually via the Azure portal
+The capacity, workspace, and SQL database are now created. Skip the manual
+deployment steps and continue to [Configure participant access](#configure-participant-access).
 
-**Your path: Capacity → Workspace → SQL → Data**
+### Option 2: Deploy manually via the Azure and Fabric portals
+
+Create the capacity in Azure, then create the workspace and SQL database in
+Fabric.
 
 1. [Create a Fabric capacity](#1-create-a-fabric-capacity)
 2. [Create a workspace](#2-create-a-workspace)
 3. [Create a SQL database](#3-create-a-sql-database)
-
-#### Preparation checklist
-
-- [ ] My Fabric capacity is created and active.
-- [ ] My workspace is assigned to the Fabric capacity.
-- [ ] My SQL database is created and accessible.
-- [ ] The data schema is loaded using the r4tcolisexpress.dacpac file.
-- [ ] The truck and warehouse data is loaded using the CamionsEntrepots.sql file.
-- [ ] The B2B parcel data is loaded using the colisB2B.sql file.
-- [ ] The B2C parcel data is loaded using the colisB2C.sql file.
-- [ ] The C2C parcel data is loaded using the colisC2C.sql file.
-- [ ] The large parcel data is loaded using the colisGrands.sql file.
-- [ ] The international parcel data is loaded using the colisInternationaux.sql file.
 
 Follow the steps in order.
 
@@ -79,10 +79,9 @@ A dedicated space to bring together your team's SQL database and items.
 
 1. Open [Microsoft Fabric](https://app.fabric.microsoft.com/).
 2. Under **Workspace**, select **New Workspace** and
-   give it a name that your team can easily identify.
+   name it **R4TColisExpress**, matching the Terraform deployment.
 3. In the licensing options or workspace settings, select
    the **Fabric** type and the Fabric capacity created in the previous step, then apply.
-4. Grant the necessary access to your team members.
 
 > **Capacity not showing up?**
 >
@@ -98,12 +97,6 @@ A dedicated space to bring together your team's SQL database and items.
 Create a **SQL database in Fabric**, directly in your new
 workspace.
 
-Connect using Microsoft Entra and the returned SQL name, which may differ
-from the display name. Verify access with
-`SELECT DB_NAME() AS database_name, 1 AS connection_ok;`.
-
-To create it manually without Terraform:
-
 1. In the workspace, select **New Item**.
 2. Search for and select **SQL database**. Do not select a
    Warehouse or a SQL analytics endpoint.
@@ -116,63 +109,111 @@ To create it manually without Terraform:
 >
 > You must be a workspace Admin or Member.
 
-[Read the Microsoft Learn guide](https://learn.microsoft.com/fr-fr/fabric/database/sql/create)
+[Read the Microsoft Learn guide](https://learn.microsoft.com/en-us/fabric/database/sql/create)
 
 **Expected result:** your SQL database is created and accessible.
 
-### Download and prepare the data
+## Configure participant access
 
-Once you have used either option to create your Fabric environment, you can download and prepare the data.
+Complete this step after either Terraform or manual deployment.
 
-**The hackathon data is in the r4thackathonDataBootstrap.zip archive.**
+1. In Microsoft Fabric, open the **R4TColisExpress** workspace and select
+   **Manage access**.
+2. Add your team members and assign the workspace roles required for their tasks.
+3. Ensure that participants who will load the schema and data also have the
+   required SQL database permissions.
 
-1. Download the ZIP archive to your computer.
-2. Extract the files. You should have a r4tcolisexpress.dacpac file containing the data schema and 6 .sql files containing the data generators.
-3. To load the data: in your Fabric workspace, on the SQL database from step 3, click **Open in** and select **SQL Server Management Studio**.
-4. When SSMS prompts you to confirm the connection to the Fabric SQL database, confirm it.
-5. Once your database is open, right-click the database name and choose **Tasks**, then **Apply DACPAC**.
-6. In the wizard, select **Dacpac**, then select the dacpac file from the downloaded ZIP archive.
+**Expected result:** participants can access the workspace and SQL database
+with the permissions required for their tasks.
 
-> DACPAC file
->
-> The dacpac file format contains only the database schema (its tables and relationships): it defines the database structure.
-> The sql file format contains SQL statements. In this case, these statements generate the data in the tables created using the dacpac.
+Continue to [Download and prepare the data](#download-and-prepare-the-data).
 
-7. In the options, check **Allow incompatible platform**, then click Next.
-8. If the options are correct, the plan is generated and you can see all the objects to be created. Click **Execute**.
-9. Monitor the progress of your database initialization.
+## Download and prepare the data
+
+This section applies to both Terraform and manual deployments. Use the existing
+SQL database; do not create another one.
+
+**Prerequisites:** install a version of [SQL Server Management Studio (SSMS)
+that includes the Apply bacpac/dacpac (Preview) wizard](https://learn.microsoft.com/en-us/ssms/apply-dacpac-bacpac)
+and use an account with permission to deploy the schema and load data.
+
+### Connect to the database
+
+1. Download [r4thackathonDataBootstrap_v2.4.zip](./r4thackathonDataBootstrap_v2.4.zip)
+   and extract its contents.
+2. In your Fabric workspace, open your SQL database, click **Open in**, and select
+   **SQL Server Management Studio**.
+3. Connect using Microsoft Entra authentication and the SQL connection details
+   shown in Fabric. Use the actual SQL database name, which may differ from its
+   display name.
+4. Verify access by running
+   `SELECT DB_NAME() AS database_name, 1 AS connection_ok;`.
+
+Choose **either Option A or Option B** below. Do not run both against the same
+database.
+
+### Option A: Explore the schema and data generators
+
+Use the DACPAC to create the schema, then run the SQL scripts to generate the
+data. You can use Copilot to understand each script before executing it.
+
+1. In SSMS, right-click your database and select
+   **Tasks → Apply bacpac/dacpac (Preview)**.
+2. Select **Dacpac**, browse to `r4tColisExpress.dacpac` from the extracted
+   archive, and select **Next**.
+3. In the publish options, check **Allow incompatible platform**, then select
+   **Next**.
+4. Review the generated plan, select **Execute**, and wait for the deployment to
+   complete successfully.
 
 **Expected result:** the tables and relationships are created.
 
-10. Once the schema is loaded, create the warehouse and truck data. Go to **File**, select **Open**, then **File**, and select the 1EntrepotsCamions.sql file.
-12. If you want to understand this file, use Copilot, then run it by clicking **Execute**.
+In SSMS, use **File → Open → File** to open each script below. Ensure that the
+query targets your Fabric SQL database, then click **Execute**. Run the scripts
+in the listed order and wait for each one to complete successfully before
+continuing.
 
-**Expected result:** 6 warehouses and 22 trucks are created.
+| Order | File | Expected result |
+| --- | --- | --- |
+| 1 | `1_Entrepots_Camions.sql` | 6 warehouses and 22 trucks |
+| 2 | `2_ColisB2B.sql` | 50 senders, 1,000 parcels, and 2,933 events |
+| 3 | `3_ColisB2C.sql` | 1,000 parcels and 2,933 events |
+| 4 | `4_ColisC2C.sql` | 1,000 senders, 1,000 parcels, and 2,933 events |
+| 5 | `5_ColisGros.sql` | 200 parcels and 517 events |
+| 6 | `6_ColisExport.sql` | 100 parcels and 256 events |
 
-13. Repeat with the 2ColisB2B.sql file.
-    
-**Expected result:** 50 senders, 1000 parcels, and 2933 events are created.
+### Option B: Import the schema and data in one step
 
-14. Repeat with the 3ColisB2C.sql file.
-    
-**Expected result:** 1000 parcels and 2933 events are created.
+Use `r4tColisExpress.bacpac` from the extracted archive to import both the schema
+and data without running the generators.
 
-15. Repeat with the 4ColisC2C.sql file.
-    
-**Expected result:** 1000 parcels, 2933 events, and 1000 senders are created.
+**The target database must be empty, with no user-defined objects.** Do not apply
+the DACPAC or run the SQL scripts first. If you already used Option A, do not
+import the BACPAC into that database.
 
-16. Repeat with the 5ColisGrands.sql file.
-    
-**Expected result:** 200 parcels and 517 events are created.
+1. In SSMS, right-click your empty database and select
+   **Tasks → Apply bacpac/dacpac (Preview)**.
+2. Select **Bacpac**, browse to `r4tColisExpress.bacpac`, and select **Next**.
+   If **Bacpac** is disabled, check that the database contains no user-defined
+   objects.
+3. Review the import options and select **Next**.
+4. Review the tables and data to import, select **Execute**, and wait for the
+   import to complete successfully.
 
-17. Repeat with the 6ColisInternationaux.sql file.
-    
-**Expected result:** 100 parcels and 256 events are created.
+**Expected result for either option:** 3,300 parcels and 9,572 events.
 
+### Completion checklist
 
-### Next steps
+- [ ] My Fabric capacity is created and active.
+- [ ] My workspace is assigned to the Fabric capacity.
+- [ ] My SQL database is created and accessible.
+- [ ] My team members have the workspace and SQL database access they need.
+- [ ] The schema and data are loaded using either Option A or Option B.
+- [ ] My database contains 3,300 parcels and 9,572 events.
 
-The official website representing the Ready4Tech hackathon client: https://www.r4tcolisexpress.com/
+## Next steps
+
+Visit the [Ready4Tech hackathon client website](https://www.r4tcolisexpress.com/).
 
 Follow the instructions provided in the challenge brief.
 
