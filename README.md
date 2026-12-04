@@ -1,190 +1,182 @@
-# Ready4Tech — Guide de démarrage du hackathon
+# Ready4Tech — Hackathon Getting Started Guide
 
-https://www.r4tcolisexpress.com/
+Welcome to the Ready4Tech hackathon. Follow this guide to create your
+Microsoft Fabric environment and prepare the challenge data.
 
-## Starter Terraform
+## Deploy the environments
 
-Le dossier [`infra`](./infra/), basé sur le [starter blue-octopus](https://github.com/damienaicheh/blue-octopus),
-déploie le groupe `r4t-clxp`, une capacité Fabric F4, le workspace et la base
-SQL **R4TColisExpress**. Le schéma et les données sont à charger séparément.
+- Option 1: Deploy the Terraform
+- Option 2: Deploy manually via the Azure portal
 
-**Prérequis :** Terraform >= 1.8 et une connexion Azure CLI dans le tenant
-de la capacité, avec les [autorisations Fabric](https://microsoft.github.io/terraform-provider-fabric/guides/auth_app_reg_user/) nécessaires.
+Then whatever method you choose, upload your data to the environment manually.
 
-Depuis la racine du dépôt :
+### Option 1: Deploy the Terraform
+
+The [`infra`](./infra/) folder deploys the `r4t-clxp` resource group, an F4 Fabric capacity, the workspace, and the **R4TColisExpress** SQL database. The schema and data must be loaded separately.
+
+**Prerequisites:** Terraform >= 1.8 and an Azure CLI session signed in to the
+capacity's tenant, with the required [Fabric permissions](https://microsoft.github.io/terraform-provider-fabric/guides/auth_app_reg_user/).
+
+From the repository root:
 
 ```bash
 terraform -chdir=infra init
-terraform -chdir=infra validate
-terraform -chdir=infra test
-terraform -chdir=infra plan -out=fabric.tfplan
-# Vérifier le plan avant de l'appliquer.
-terraform -chdir=infra apply fabric.tfplan
-terraform -chdir=infra output
+terraform -chdir=infra plan -out plan.out
+terraform -chdir=infra apply plan.out
 ```
 
-Les tests sont simulés, sans création de ressources. **La capacité F4 est
-facturée tant qu'elle est active.**
+### Option 2: Deploy manually via the Azure portal
 
-## Préparez le terrain. À vous de créer.
+**Your path: Capacity → Workspace → SQL → Data**
 
-Bienvenue au hackathon Ready4Tech. Suivez ce parcours pour créer votre
-environnement Microsoft Fabric et préparer les données du challenge.
+1. [Create a Fabric capacity](#1-create-a-fabric-capacity)
+2. [Create a workspace](#2-create-a-workspace)
+3. [Create a SQL database](#3-create-a-sql-database)
 
-**Votre parcours : Capacité → Workspace → SQL → Données**
+#### Preparation checklist
 
-## Sommaire
+- [ ] My Fabric capacity is created and active.
+- [ ] My workspace is assigned to the Fabric capacity.
+- [ ] My SQL database is created and accessible.
+- [ ] The data schema is loaded using the r4tcolisexpress.dacpac file.
+- [ ] The truck and warehouse data is loaded using the CamionsEntrepots.sql file.
+- [ ] The B2B parcel data is loaded using the colisB2B.sql file.
+- [ ] The B2C parcel data is loaded using the colisB2C.sql file.
+- [ ] The C2C parcel data is loaded using the colisC2C.sql file.
+- [ ] The large parcel data is loaded using the colisGrands.sql file.
+- [ ] The international parcel data is loaded using the colisInternationaux.sql file.
 
-1. [Créer une capacité Fabric](#1-créer-une-capacité-fabric)
-2. [Créer un workspace](#2-créer-un-workspace)
-3. [Créer une base SQL](#3-créer-une-base-sql)
-4. [Récupérer et préparer les données](#4-récupérer-et-préparer-les-données)
+Follow the steps in order.
 
-## Votre préparation
-
-- [ ] Ma capacité Fabric est créée et active.
-- [ ] Mon workspace est associé à la capacité Fabric.
-- [ ] Ma base SQL est créée et accessible.
-- [ ] Le schéma de données est chargé via le fichier r4tcolisexpress.dacpac.
-- [ ] Les données camions et entrepots sont chargées via le fichier CamionsEntrepots.sql
-- [ ] Les données colis B2B sont chargées via le fichier colisB2B.sql
-- [ ] Les données colis B2C sont chargées via le fichier colisB2C.sql
-- [ ] Les données colis C2C sont chargées via le fichier colisC2C.sql
-- [ ] Les données colis grands sont chargées via le fichier colisGrands.sql
-- [ ] Les données colis internationaux sont chargées via le fichier colisInternationaux.sql
-
-Suivez les étapes dans l’ordre.
-
-## 1. Créer une capacité Fabric
+#### 1. Create a Fabric capacity
 
 **Infrastructure · Azure**
 
-La capacité fournit les ressources de calcul nécessaires à votre environnement
-de hackathon.
+The capacity provides the compute resources required for your hackathon
+environment.
 
-1. Connectez-vous au [portail Azure](https://portal.azure.com/) avec le compte
-   prévu pour le hackathon.
-2. Recherchez **Microsoft Fabric**, puis lancez la création d’une capacité.
-3. Sélectionnez l’abonnement et le groupe de ressources autorisés. Renseignez
-   le nom de la capacité, la région, la taille et l’administrateur selon les
-   consignes de l’organisation.
-4. Vérifiez la configuration et le coût, puis créez la ressource. Attendez la
-   fin du déploiement et vérifiez que la capacité est active.
+1. Sign in to the [Azure portal](https://portal.azure.com/) with the account
+   provided for the hackathon.
+2. Search for **Microsoft Fabric**, then start creating a capacity.
+3. Select the authorized subscription and resource group. Enter
+   the capacity name, region, size, and administrator according to the
+   organizers' instructions.
+4. Review the configuration and cost, then create the resource. Wait for
+   deployment to complete and check that the capacity is active.
 
-> **Avant de créer la ressource**
+> **Before creating the resource**
 >
-> La taille de capacité F4 est suffisante.
-> Prévoyez l’arrêt ou la suppression des ressources à la fin du hackathon.
+> An F4 capacity is sufficient.
+> Plan to stop or delete the resources at the end of the hackathon.
 
-**Résultat attendu :** votre capacité Fabric est créée et active.
+**Expected result:** your Fabric capacity is created and active.
 
-## 2. Créer un workspace
+#### 2. Create a workspace
 
-**Espace d’équipe · Fabric**
+**Team workspace · Fabric**
 
-Un espace dédié pour rassembler la base SQL et les éléments de votre équipe.
+A dedicated space to bring together your team's SQL database and items.
 
-1. Ouvrez [Microsoft Fabric](https://app.fabric.microsoft.com/) .
-2. Dans **Workspace**, sélectionnez **New Workspace** et
-   donnez-lui un nom identifiable pour votre équipe.
-3. Dans les options de licence ou les paramètres de l’espace, sélectionnez
-   le type **Fabric** et la capacité Fabric créée à l’étape précédente, puis appliquez.
-4. Accordez les accès nécessaires aux participants de l'équipe.
+1. Open [Microsoft Fabric](https://app.fabric.microsoft.com/).
+2. Under **Workspace**, select **New Workspace** and
+   give it a name that your team can easily identify.
+3. In the licensing options or workspace settings, select
+   the **Fabric** type and the Fabric capacity created in the previous step, then apply.
+4. Grant the necessary access to your team members.
 
-> **La capacité n’apparaît pas ?**
+> **Capacity not showing up?**
 >
-> Vérifiez qu’elle est active, que vous utilisez le bon annuaire et que son
-> administrateur vous autorise à lui affecter un workspace.
+> Check that it is active, that you are using the correct directory, and that its
+> administrator allows you to assign a workspace to it.
 
-**Résultat attendu :** votre workspace est associé à la capacité Fabric.
+**Expected result:** your workspace is assigned to the Fabric capacity.
 
-## 3. Créer une base SQL
+#### 3. Create a SQL database
 
-**Stockage des données · SQL Database**
+**Data storage · SQL Database**
 
-Créez une **base de données SQL dans Fabric**, directement dans votre nouveau
+Create a **SQL database in Fabric**, directly in your new
 workspace.
 
-**Avec Terraform :** après déploiement, ouvrir **R4TColisExpress** dans
-l'éditeur SQL Fabric ou récupérer la connexion pour SSMS :
-
-```bash
-terraform -chdir=infra output -raw fabric_sql_connection_string
-terraform -chdir=infra output -raw fabric_sql_database_name
-```
-
-Se connecter avec Microsoft Entra et le nom SQL retourné, qui peut différer
-du nom d'affichage. Vérifier l'accès avec
+Connect using Microsoft Entra and the returned SQL name, which may differ
+from the display name. Verify access with
 `SELECT DB_NAME() AS database_name, 1 AS connection_ok;`.
 
-Pour une création manuelle sans Terraform :
+To create it manually without Terraform:
 
-1. Dans le workspace, sélectionnez **New Item**.
-2. Recherchez et sélectionnez **SQL database**. Ne choisissez pas un
-   Warehouse ou un point de terminaison analytique SQL.
-3. Renseignez le nom de la base selon les consignes du hackathon, puis
-   sélectionnez **Create**.
-4. Attendez la création, ouvrez la base et vérifiez que vous pouvez accéder
-   à l’éditeur de requêtes.
+1. In the workspace, select **New Item**.
+2. Search for and select **SQL database**. Do not select a
+   Warehouse or a SQL analytics endpoint.
+3. Enter the database name according to the hackathon instructions, then
+   select **Create**.
+4. Wait for creation to complete, open the database, and check that you can access
+   the query editor.
 
-> **Autorisations requises**
+> **Required permissions**
 >
-> Vous devez être Administrateur ou Membre du workspace.
+> You must be a workspace Admin or Member.
 
-[Consulter le guide Microsoft Learn](https://learn.microsoft.com/fr-fr/fabric/database/sql/create)
+[Read the Microsoft Learn guide](https://learn.microsoft.com/fr-fr/fabric/database/sql/create)
 
-**Résultat attendu :** votre base SQL est créée et accessible.
+**Expected result:** your SQL database is created and accessible.
 
-## 4. Récupérer et préparer les données
+### Download and prepare the data
 
-**Les données du hackathon sont dans le fichier zip r4thackathonDataBootstrap.zip.**
+Once you have used either option to create your Fabric environment, you can download and prepare the data.
 
-1. Téléchargez l’archive ZIP sur votre ordinateur.
-2. Extrayez les fichiers, vous devez avoir un fichier r4tcolisexpress.dacpac qui contient le schéma de données et 6 fichiers .sql contenant les generateurs de données
-3. Pour charger les données : dans votre workspace Fabric, sur la base de données SQL du point 3, cliquez sur **Open in** et sélectionnez **SQL Server Management Studio**
-4. SSMS vous demande la validation de connexion à la base SQL de Fabric, validez.
-5. Une fois votre base de donnée ouverte, cliquez droit sur le nom de la base et choisissez **Tasks** puis **Apply DACPAC**.
-6. Dans le Wizard sélectionnez **Dacpac**, et sélectionnez le fichier dacpac contenu dans le zip téléchargé.
+**The hackathon data is in the r4thackathonDataBootstrap.zip archive.**
 
-> Fichier dacpac
+1. Download the ZIP archive to your computer.
+2. Extract the files. You should have a r4tcolisexpress.dacpac file containing the data schema and 6 .sql files containing the data generators.
+3. To load the data: in your Fabric workspace, on the SQL database from step 3, click **Open in** and select **SQL Server Management Studio**.
+4. When SSMS prompts you to confirm the connection to the Fabric SQL database, confirm it.
+5. Once your database is open, right-click the database name and choose **Tasks**, then **Apply DACPAC**.
+6. In the wizard, select **Dacpac**, then select the dacpac file from the downloaded ZIP archive.
+
+> DACPAC file
 >
-> Le format de fichier dacpac contient uniquement le schéma de la basse de données (ses tables et relations), c'est l'enveloppe de la base de données
-> Le format de fichier sql contient lui des instruction SQL, dans notre cas ces instructions vont construire les données dans les tables créées via le dacpac.
+> The dacpac file format contains only the database schema (its tables and relationships): it defines the database structure.
+> The sql file format contains SQL statements. In this case, these statements generate the data in the tables created using the dacpac.
 
-7. Dans les options, cochez **Allow incompatible platform**, cliquez suivant.
-8. Si vous avez les bonnes options, le plan est généré, vous pouvez voir l'ensemble des objets créés, cliquez sur **Execute**
-9. Suivez la progression de l'initialisation de votre base de données.
+7. In the options, check **Allow incompatible platform**, then click Next.
+8. If the options are correct, the plan is generated and you can see all the objects to be created. Click **Execute**.
+9. Monitor the progress of your database initialization.
 
-**Résultat attendu :** les tables et relations sont créées.
+**Expected result:** the tables and relationships are created.
 
-10. Une fois le schéma injecté, créez les données des entrepots et camions, allez dans **File** sélectionnez **Open** puis **File**, sélectionnez le fichier 1EntrepotsCamions.sql
-12. Si vous voulez comprendre ce fichier utilisez Copilot, puis executez le en cliquant sur **Execute**
+10. Once the schema is loaded, create the warehouse and truck data. Go to **File**, select **Open**, then **File**, and select the 1EntrepotsCamions.sql file.
+12. If you want to understand this file, use Copilot, then run it by clicking **Execute**.
 
-**Résultat attendu :** 6 entrepots et 22 camions crées.
+**Expected result:** 6 warehouses and 22 trucks are created.
 
-13. Recommencez avec le fichier 2ColisB2B.sql
+13. Repeat with the 2ColisB2B.sql file.
     
-**Résultat attendu :** 50 expéditeurs, 1000 colis, 2933 événements crées.
+**Expected result:** 50 senders, 1000 parcels, and 2933 events are created.
 
-14. Recommencez avec le fichier 3ColisB2C.sql
+14. Repeat with the 3ColisB2C.sql file.
     
-**Résultat attendu :** 1000 colis, 2933 événements crées.
+**Expected result:** 1000 parcels and 2933 events are created.
 
-15. Recommencez avec le fichier 4ColisC2C.sql
+15. Repeat with the 4ColisC2C.sql file.
     
-**Résultat attendu :** 1000 colis, 2933 événements, 1000 expediteurs crées.
+**Expected result:** 1000 parcels, 2933 events, and 1000 senders are created.
 
-16. Recommencez avec le fichier 5ColisGrands.sql
+16. Repeat with the 5ColisGrands.sql file.
     
-**Résultat attendu :** 200 colis, 517 événements crées.
+**Expected result:** 200 parcels and 517 events are created.
 
-17. Recommencez avec le fichier 6ColisInternationaux.sql
+17. Repeat with the 6ColisInternationaux.sql file.
     
-**Résultat attendu :** 100 colis, 256 événements crées
+**Expected result:** 100 parcels and 256 events are created.
 
 
+### Next steps
 
+The official website representing the Ready4Tech hackathon client: https://www.r4tcolisexpress.com/
+
+Follow the instructions provided in the challenge brief.
 
 ---
 
-**Ready4Tech / Hackathon** — Construisez ensemble. Apprenez en faisant.
+**Ready4Tech / Hackathon** — Build together. Learn by doing.
+
