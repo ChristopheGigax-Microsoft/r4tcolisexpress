@@ -155,13 +155,13 @@ that includes the Apply bacpac/dacpac (Preview) wizard](https://learn.microsoft.
 1. Download [r4thackathonDataBootstrap_v2.4.zip](./r4thackathonDataBootstrap_v2.4.zip)
    and extract its contents.
 2. In your Fabric workspace, select your SQL database, click **Open in**, and select **SSMS (SQL Server Management Studio)**:
-   ![Open in SSMS](./docs/open-in-ssms.png)
+   ![Open in SSMS](./images/open-in-ssms.png)
 3. Connect using Microsoft Entra authentication and the SQL connection details
    shown in Fabric. A sign in popup will appear; complete the authentication process.
 4. Verify access by running
    `SELECT DB_NAME() AS database_name, 1 AS connection_ok;`
 
-   ![Verify connection](./docs/verify-connection.png)
+   ![Verify connection](./images/verify-connection.png)
    **Expected result:** the query returns the database name and confirms the connection is successful with a value of 1.
 
 ### Import the schema and data in one step
@@ -173,6 +173,7 @@ and data without running the generators.
 
 1. In SSMS, right-click your empty database and select
    **Tasks → Apply bacpac/dacpac (Preview)**.
+   ![Apply bacpac](./images/apply-bacpac.png)
 2. Select **Bacpac**, browse to `r4tColisExpress.bacpac`, and select **Next**.
    If **Bacpac** is disabled, check that the database contains no user-defined
    objects.
@@ -202,7 +203,7 @@ EXEC sys.sp_executesql @sql;
 
 You should see something like this:
 
-![Database line items](./docs/database-line-items.png)
+![Database line items](./images/database-line-items.png)
 
 The total of parcels and events should match the expected counts: 3,200 parcels and 9,316 events.
 
