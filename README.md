@@ -205,7 +205,7 @@ You should see something like this:
 
 ![Database line items](./images/database-line-items.png)
 
-The total of parcels and events should match the expected counts: 3,200 parcels and 9,316 events.
+The total of parcels and events should match the expected counts: 3,301 parcels and 9,575 events.
 
 Verify the counts by running the following query:
 ```sql
@@ -225,7 +225,7 @@ The dacpac contains the schema definition for the database and the *.sql files c
 - [ ] My SQL database is created and accessible.
 - [ ] My team members have the workspace and SQL database access they need.
 - [ ] The schema and data are loaded.
-- [ ] My database contains 3,200 parcels and 9,316 events.
+- [ ] My database contains 3,301 parcels and 9,575 events.
 
 ## Step 5: Next steps
 
