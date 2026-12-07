@@ -216,6 +216,8 @@ SELECT N'Evenements', COUNT(*)
 FROM dbo.HistoriqueColis;
 ```
 
+The dacpac contains the schema definition for the database and the *.sql files can be used to understand the data structure and relationships within the database.
+
 ## Step 4: Completion checklist
 
 - [ ] My Fabric capacity is created and active.
