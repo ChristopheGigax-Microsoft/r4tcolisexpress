@@ -152,7 +152,7 @@ that includes the Apply bacpac/dacpac (Preview) wizard](https://learn.microsoft.
 
 ### Connect to the database
 
-1. Download [r4tchackathonDataBootstrap_v2.5.zip](./r4tcHackathonDataBootstrap_v2.5.zip)
+1. Download [r4tHackathonDataBootstrap_v2.5.zip](./r4tHackathonDataBootstrap_v2.5.zip)
    and extract its contents.
 2. In your Fabric workspace, select your SQL database, click **Open in**, and select **SSMS (SQL Server Management Studio)**:
    ![Open in SSMS](./images/open-in-ssms.png)
