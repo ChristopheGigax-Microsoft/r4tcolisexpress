@@ -152,7 +152,7 @@ that includes the Apply bacpac/dacpac (Preview) wizard](https://learn.microsoft.
 
 ### Connect to the database
 
-1. Download [r4tHackathonDataBootstrap_v2.5.zip](./r4tHackathonDataBootstrap_v2.5.zip)
+1. Download [r4tHackathonDataBootstrap_v2.6.zip](./r4tHackathonDataBootstrap_v2.6.zip)
    and extract its contents.
 2. In your Fabric workspace, select your SQL database, click **Open in**, and select **SSMS (SQL Server Management Studio)**:
    ![Open in SSMS](./images/open-in-ssms.png)
@@ -166,7 +166,7 @@ that includes the Apply bacpac/dacpac (Preview) wizard](https://learn.microsoft.
 
 ### Import the schema and data in one step
 
-Use `r4tColisExpress.bacpac` from the extracted archive to import both the schema
+Use `r4tColisExpressDB20261214.bacpac` from the extracted archive to import both the schema
 and data without running the generators.
 
 **The target database must be empty, with no user-defined objects.**
@@ -174,7 +174,7 @@ and data without running the generators.
 1. In SSMS, right-click your empty database and select
    **Tasks → Apply bacpac/dacpac (Preview)**.
    ![Apply bacpac](./images/apply-bacpac.png)
-2. Select **Bacpac**, browse to `r4tColisExpress.bacpac`, and select **Next**.
+2. Select **Bacpac**, browse to `r4tColisExpressDB20261214.bacpac`, and select **Next**.
    If **Bacpac** is disabled, check that the database contains no user-defined
    objects.
 3. Leave the default options settings as is and select **Next**.
@@ -205,7 +205,7 @@ You should see something like this:
 
 ![Database line items](./images/database-line-items.png)
 
-The total of parcels and events should match the expected counts: 3,301 parcels and 9,575 events.
+The total of parcels and events should match the expected counts: 4,302 parcels and 14,776 events.
 
 Verify the counts by running the following query:
 ```sql
@@ -225,7 +225,7 @@ The dacpac contains the schema definition for the database and the *.sql files c
 - [ ] My SQL database is created and accessible.
 - [ ] My team members have the workspace and SQL database access they need.
 - [ ] The schema and data are loaded.
-- [ ] My database contains 3,301 parcels and 9,575 events.
+- [ ] My database contains 4,302 parcels and 14,776 events.
 
 ## Step 5: Next steps
 
