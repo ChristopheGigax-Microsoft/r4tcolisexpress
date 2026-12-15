@@ -1,0 +1,124 @@
+erDiagram
+	Expediteurs ||--o{ Colis : ExpediteurId
+	Entrepots o|--o{ Camions : EntrepotRattachementId
+	Entrepots o|--o{ Colis : EntrepotId
+	Camions o|--o{ Colis : CamionId
+	Colis ||--o{ HistoriqueColis : ColisId
+	Entrepots o|--o{ HistoriqueColis : EntrepotId
+	Camions o|--o{ HistoriqueColis : CamionId
+	Chauffeurs ||--o{ Tournees : ChauffeurId
+	Camions ||--o{ Tournees : CamionId
+	Entrepots o|--o{ Tournees : EntrepotDepartId
+	Tournees ||--o{ EtapesTournee : TourneeId
+	Colis ||--o{ ColisTournees : ColisId
+	Tournees ||--o{ ColisTournees : TourneeId
+	EtapesTournee o|--o{ ColisTournees : EtapeCollecteId
+	EtapesTournee o|--o{ ColisTournees : EtapeLivraisonId
+	ColisTournees ||--o{ TentativesLivraison : ColisTourneeId
+	TentativesLivraison ||--o| PreuvesLivraison : TentativeLivraisonId
+
+	Expediteurs {
+		int Id PK
+		nvarchar C02
+		nvarchar C05
+		nvarchar C06
+		nvarchar C21
+		nvarchar C22
+		nvarchar C23
+		nvarchar C24
+	}
+	Entrepots {
+		int Id PK
+		nvarchar C02
+		nvarchar C21
+		nvarchar C22
+		nvarchar C23
+		nvarchar C24
+	}
+	Camions {
+		int Id PK
+		nvarchar C03 UK
+		nvarchar C02
+		int EntrepotRattachementId FK
+	}
+	Chauffeurs {
+		int Id PK
+		nvarchar C02
+		nvarchar C04
+		nvarchar C05
+		nvarchar C06
+		bit C07
+	}
+	Colis {
+		int Id PK
+		uniqueidentifier C01 UK
+		int ExpediteurId FK
+		int EntrepotId FK
+		int CamionId FK
+		decimal C08
+		decimal C09
+		decimal C10
+		decimal C11
+		nvarchar C12
+		nvarchar C13
+		nvarchar C14
+		nvarchar C15
+		nvarchar C16
+		nvarchar C17
+		nvarchar C18
+		nvarchar C19
+	}
+	HistoriqueColis {
+		bigint Id PK
+		int ColisId FK
+		datetime2 C28
+		nvarchar C19
+		int EntrepotId FK
+		int CamionId FK
+		nvarchar C29
+	}
+	Tournees {
+		int Id PK
+		int ChauffeurId FK
+		int CamionId FK
+		int EntrepotDepartId FK
+		datetime2 C36
+		datetime2 C37
+		datetime2 C38
+		datetime2 C39
+		nvarchar C19
+	}
+	EtapesTournee {
+		int Id PK
+		int TourneeId FK
+		int C25
+		nvarchar C26
+		nvarchar C21
+		nvarchar C22
+		nvarchar C23
+		nvarchar C24
+		datetime2 C27
+	}
+	ColisTournees {
+		int Id PK
+		int ColisId FK
+		int TourneeId FK
+		int EtapeCollecteId FK
+		int EtapeLivraisonId FK
+		datetime2 C20
+	}
+	TentativesLivraison {
+		int Id PK
+		int ColisTourneeId FK
+		datetime2 C34
+		nvarchar C35
+		nvarchar C29
+	}
+	PreuvesLivraison {
+		int Id PK
+		int TentativeLivraisonId FK, UK
+		datetime2 C30
+		nvarchar C31
+		nvarchar C32
+		nvarchar C33
+	}

@@ -12,3 +12,6 @@ crash.*.log
 
 # HVE-Core AI workflow artifacts (local only)
 .copilot-tracking/
+
+# Local Copilot telemetry and HVE FinOps reports
+.hve-finops/

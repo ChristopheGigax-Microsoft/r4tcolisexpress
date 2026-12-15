@@ -1,0 +1,6 @@
+project_slug: r4t-cockpit
+owner: Responsable architecture du Cockpit et responsable exploitation R4T
+default_status: proposed
+decision_id_format: NNNN
+template_source: madr-v4
+last_decision_id: '0007'

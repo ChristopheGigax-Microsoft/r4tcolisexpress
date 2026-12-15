@@ -1,7 +1,13 @@
-# Ready4Tech — Hackathon Getting Started Guide
+---
+title: Ready4Tech hackathon getting started guide
+description: Deploy the Fabric environment, prepare hackathon data and track local HVE usage.
+---
 
 Welcome to the Ready4Tech hackathon. Follow this guide to create your
 Microsoft Fabric environment and prepare the challenge data.
+
+For local tracking of HVE skill invocations, models and token usage without
+GitHub reporting APIs, see [HVE FinOps tracking](./tools/hve-finops/README.md).
 
 ## Step 1: Deploy the environment
 
