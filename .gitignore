@@ -9,3 +9,6 @@ crash.log
 crash.*.log
 *.terraform.lock.hcl
 *plan.out
+
+# HVE-Core AI workflow artifacts (local only)
+.copilot-tracking/
