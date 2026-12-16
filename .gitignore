@@ -23,7 +23,6 @@ coverage/
 .env
 .env.*
 !.env.example
-apps/*/.env.local
 .private/
 playwright-report/
 test-results/

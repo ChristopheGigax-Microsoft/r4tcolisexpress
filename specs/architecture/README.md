@@ -71,7 +71,9 @@ Le Data Agent ne figure pas sur le chemin d'une commande logistique.
 ## Déploiement actuel et éléments volontairement absents
 
 [Compose](../../compose.yaml) décrit une API Node et un frontal Nginx avec un
-volume privé `proof-media`. Le développement/prévisualisation utilise Vite.
+volume privé `proof-media`. Les fichiers de construction sont dans
+[`infra/docker`](../../infra/docker/). Le développement et la
+prévisualisation utilisent Vite.
 [Terraform Fabric](../../infra/fabric.tf) décrit capacité, workspace et SQL DB.
 La présence de ces fichiers ne prouve pas leur déploiement effectif.
 
@@ -90,8 +92,7 @@ Les autres pictogrammes sont des symboles neutres dessinés pour cette vue ;
 aucune identité visuelle Microsoft n'est attribuée à WorkIQ sans source fournie.
 
 Le [générateur](render.mjs) produit le SVG autonome et le PNG depuis ces icônes,
-sans accès réseau. Depuis la racine, après installation des dépendances du
-projet :
+sans accès réseau. Depuis la racine, après `npm --prefix src ci` :
 
 ```powershell
 node specs\architecture\render.mjs
@@ -104,8 +105,8 @@ n'est ajoutée à l'application pour ce diagramme.
 
 * [Spécification Cockpit](../prd-cockpit.md)
 * [Spécification de l'agent client](../agent-client.md)
-* [Serveur](../../apps/api/src/server.ts)
-* [Frontend](../../apps/web/src/main.tsx)
+* [Serveur](../../src/backend/src/server.ts)
+* [Frontend](../../src/frontend/src/main.tsx)
 * [Configuration locale](../../compose.yaml)
 * [Architecture proposée initialement](../../docs/planning/adrs/0001-architecture-applicative-sql-unique.md)
 

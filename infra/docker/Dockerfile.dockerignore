@@ -1,0 +1,14 @@
+**
+!src/
+!src/**
+!infra/
+!infra/docker/
+!infra/docker/nginx.conf
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+**/.private
+**/playwright-report
+**/test-results

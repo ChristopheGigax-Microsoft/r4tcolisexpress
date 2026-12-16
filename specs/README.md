@@ -45,14 +45,14 @@ distinguées des critères restant à rejouer.
 * Ne jamais ajouter de clé API, jeton, coordonnées personnelles ou valeur `.env`.
 * Ne pas requalifier un ADR `proposed` en décision approuvée par simple documentation.
 
-Les liens pointent sur les chemins actuels `apps`, `packages` et `sql`.
-Le déplacement des projets vers `src` reste une proposition distincte, non
-exécutée par ce travail documentaire.
+Le workspace npm réside dans `src`, avec `frontend`, `backend`,
+`backend/sql` et `contracts`. Les scripts se lancent depuis la racine avec
+`npm --prefix src`.
 
 ## Sources principales
 
 * [Guide de démarrage](../docs/cockpit-demarrage.md)
 * [Décisions d'architecture existantes](../docs/planning/adrs/README.md)
-* [Frontend actuel](../apps/web/src/main.tsx)
+* [Frontend actuel](../src/frontend/src/main.tsx)
 * [Composition locale](../compose.yaml)
 * Déclaration directe de l'équipe dans cette conversation pour l'agent client

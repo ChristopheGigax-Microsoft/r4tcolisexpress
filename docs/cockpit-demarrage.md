@@ -90,11 +90,11 @@ le serveur et la base attendus en toutes lettres, tels que configurés dans
 Sans `--apply` ou `--verify`, aucun accès SQL n'est ouvert.
 
 ```powershell
-npm run build -w @r4t/contracts
-npm run run:schema -w @r4t/api -- --apply --server $server --database $database
-npm run run:seed -w @r4t/api -- --apply --server $server --database $database --demo-object-id $objectId
+npm --prefix src run build -w @r4t/contracts
+npm --prefix src run run:schema -w @r4t/api -- --apply --server $server --database $database
+npm --prefix src run run:seed -w @r4t/api -- --apply --server $server --database $database --demo-object-id $objectId
 $env:COCKPIT_RUN_ENABLED = 'true'
-npm run run:verify -w @r4t/api -- --verify --server $server --database $database --demo-object-id $objectId
+npm --prefix src run run:verify -w @r4t/api -- --verify --server $server --database $database --demo-object-id $objectId
 ```
 
 Le vérificateur utilise le vrai moteur SQL et des images générées temporairement.
@@ -242,11 +242,13 @@ Depuis la racine du dépôt, dans PowerShell :
 
 ```powershell
 Copy-Item .env.example .env
-npm ci
-npm run build
+npm --prefix src ci
+npm --prefix src run build
 ```
 
-Si `.env` existe déjà, conservez-le plutôt que de l'écraser.
+Si `.env` existe déjà, conservez-le à la racine plutôt que de l'écraser.
+Les commandes npm de ce guide utilisent `--prefix src` pour cibler
+le workspace depuis la racine.
 Renseignez `SQL_SERVER` sans virgule ni port, `SQL_DATABASE` avec le nom
 technique et `SQL_PORT=1433`. Le fichier local est ignoré par Git.
 `SQL_AUTH_MODE=azure-cli` utilise la session Azure CLI existante, sans mot de
@@ -256,7 +258,7 @@ passe stocké dans le dépôt. `default` sélectionne explicitement
 Vérifiez les lectures réelles :
 
 ```powershell
-npm run verify:sql
+npm --prefix src run verify:sql
 ```
 
 La commande vérifie l'inventaire des colis, les sept états, les colis sans
@@ -271,11 +273,11 @@ parcourues, puis une recherche exacte est testée séparément.
 Dans deux terminaux :
 
 ```powershell
-npm run dev:api
+npm --prefix src run dev:api
 ```
 
 ```powershell
-npm run dev:web
+npm --prefix src run dev:web
 ```
 
 Ouvrez [le Cockpit local](http://127.0.0.1:5173).
@@ -285,14 +287,14 @@ effectue une lecture SQL et retourne 503 en cas d'échec.
 Le serveur ne substitue jamais de données en mémoire.
 Les dates sont enregistrées en UTC et affichées dans le fuseau Europe/Paris.
 
-Après compilation, `npm start` lance l'API construite.
+Après compilation, `npm --prefix src start` lance l'API construite.
 Pour servir le frontend construit localement, utilisez
-`npm run preview -w @r4t/web` et ouvrez le port 5173.
+`npm --prefix src run preview -w @r4t/web` et ouvrez le port 5173.
 Arrêtez d'abord le serveur web de développement : les deux utilisent la même
 origine autorisée dans Entra. Un port occupé provoque une erreur explicite,
 pas un basculement silencieux vers une redirection non autorisée.
 Le proxy Vite de développement et de prévisualisation cible le port API 3001 ;
-adaptez `apps\web\vite.config.ts` si vous changez ce port.
+adaptez `src\frontend\vite.config.ts` si vous changez ce port.
 
 ## Connexion des employés
 
@@ -404,7 +406,7 @@ Sans option, cette commande décrit le plan et n'ouvre aucune connexion SQL
 ou Graph :
 
 ```powershell
-npm run verify:transit
+npm --prefix src run verify:transit
 ```
 
 Le mode écriture est réservé à `SQL_AUTH_MODE=azure-cli`, avec Entra configuré.
@@ -416,7 +418,7 @@ celles du `.env` local :
 ```powershell
 $sqlServer = "SERVEUR_SQL_SANS_PORT"
 $sqlDatabase = "NOM_TECHNIQUE_DE_LA_BASE"
-npm run verify:transit -- --apply --server $sqlServer --database $sqlDatabase
+npm --prefix src run verify:transit -- --apply --server $sqlServer --database $sqlDatabase
 ```
 
 Le serveur et la base doivent correspondre à la configuration. Un expéditeur
@@ -489,7 +491,7 @@ Le profil est non vérifié et réservé à ces données ; ne l'utilisez pas pou
 opérations réelles.
 
 Pour préparer ce jeu sur une nouvelle copie de la base Hackathon dédiée,
-`npm run run:seed:auto-planning -w @r4t/api` affiche un mode sans écriture.
+`npm --prefix src run run:seed:auto-planning -w @r4t/api` affiche un mode sans écriture.
 L'application exige `--apply`, le serveur et la base attendus, et vérifie la
 base dédiée avant d'insérer des enregistrements sous un verrou transactionnel.
 Le script n'efface rien et refuse les données homonymes incohérentes.
@@ -567,7 +569,7 @@ capacité physique ou progression réelle n'est validée.
 Sans option, le vérificateur décrit le périmètre sans connexion :
 
 ```powershell
-npm run verify:planning
+npm --prefix src run verify:planning
 ```
 
 Le périmètre autorisé comporte deux chauffeurs fictifs, deux tournées vides
@@ -579,7 +581,7 @@ ce périmètre et avec `SQL_AUTH_MODE=azure-cli`, utilisez la cible exacte du
 ```powershell
 $sqlServer = "SERVEUR_SQL_SANS_PORT"
 $sqlDatabase = "NOM_TECHNIQUE_DE_LA_BASE"
-npm run verify:planning -- --apply --server $sqlServer --database $sqlDatabase
+npm --prefix src run verify:planning -- --apply --server $sqlServer --database $sqlDatabase
 ```
 
 Les noms techniques des chauffeurs sont `FICTIF - Cockpit planning A v1`
@@ -625,9 +627,9 @@ Le port web est limité à la boucle locale et l'API n'est pas publiée sur l'h�
 ## Contrôles et limites
 
 ```powershell
-npm run typecheck
-npm test
-npm run build
+npm --prefix src run typecheck
+npm --prefix src test
+npm --prefix src run build
 ```
 
 Les tests isolés utilisent des doubles uniquement dans les fichiers de test.

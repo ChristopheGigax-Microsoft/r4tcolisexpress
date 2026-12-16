@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
-const require = createRequire(new URL("../../apps/api/package.json", import.meta.url));
+const require = createRequire(new URL("../../src/backend/package.json", import.meta.url));
 const sharp = require("sharp");
 const root = new URL("./", import.meta.url);
 const colors = { ink: "#152D43", muted: "#476078", green: "#147D68", purple: "#7750AF" };

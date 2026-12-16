@@ -21,7 +21,7 @@ if (!values.apply) {
 
   const database = new FabricDatabase(sql);
   try {
-    const script = await readFile(new URL("../../../sql/cockpit-auto-planning-demo.sql", import.meta.url), "utf8");
+    const script = await readFile(new URL("../sql/cockpit-auto-planning-demo.sql", import.meta.url), "utf8");
     const rows = z.array(z.object({
       warehouseId: z.number().int().positive(), senderId: z.number().int().positive(),
       driverId: z.number().int().positive(), truckId: z.number().int().positive(),

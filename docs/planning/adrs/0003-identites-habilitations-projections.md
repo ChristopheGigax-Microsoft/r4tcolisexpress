@@ -40,7 +40,7 @@ est un UUID unique ; aucune permission n'en découle dans le schéma examiné.
 
 > « Identité et adresse de l’expéditeur »
 >
-> Source F06 : demande utilisateur section 5 ; [dictionnaire](../../../r4tHackathonDataBootstrap_v2.6/Dictionnaire.md).
+> Source F06 : demande utilisateur section 5 ; [dictionnaire](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/Dictionnaire.md).
 
 > « Ne pas traiter la possession d’un UUID comme une autorisation universelle. »
 >
@@ -48,7 +48,7 @@ est un UUID unique ; aucune permission n'en découle dans le schéma examiné.
 
 > « Le chauffeur se déduit de la tournée concernée »
 >
-> Source F06 : demande utilisateur section 5 ; [diagramme](../../../r4tHackathonDataBootstrap_v2.6/DiagrammeBase.mmd).
+> Source F06 : demande utilisateur section 5 ; [diagramme](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/DiagrammeBase.mmd).
 
 ## Decision Drivers
 

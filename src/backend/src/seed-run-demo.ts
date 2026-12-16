@@ -20,7 +20,7 @@ if (!values.apply) {
   const objectId = z.uuid().parse(values["demo-object-id"]);
   const database = new FabricDatabase(sql);
   try {
-    const script = await readFile(new URL("../../../sql/cockpit-demo.sql", import.meta.url), "utf8");
+    const script = await readFile(new URL("../sql/cockpit-demo.sql", import.meta.url), "utf8");
     const manifest = z.array(z.object({
       tourId: z.number(), stopId: z.number(), order: z.number(), trackingNumber: z.uuid(),
       expected: z.enum(["Livre", "Absent"]), state: z.string(),

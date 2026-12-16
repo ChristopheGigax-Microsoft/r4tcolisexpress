@@ -50,7 +50,7 @@ publiables par défaut. La fraîcheur demandée n'a pas encore été mesurée.
 
 > « moins de cinq secondes après le commit serveur »
 >
-> Source D4 : demande utilisateur, section 13 ; définition d'historique dans le [dictionnaire](../../../r4tHackathonDataBootstrap_v2.6/Dictionnaire.md).
+> Source D4 : demande utilisateur, section 13 ; définition d'historique dans le [dictionnaire](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/Dictionnaire.md).
 
 ## Decision Drivers
 

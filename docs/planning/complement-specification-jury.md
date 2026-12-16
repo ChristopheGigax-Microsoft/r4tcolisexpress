@@ -20,19 +20,19 @@ propositions d'implémentation à valider avant développement.
 * L'équipe signale une évaluation sur la recherche d'un colis susceptible
   de disparaître, la recherche d'un expéditeur, un véhicule de très faible
   capacité et les incohérences entre « livré » et « déposé ».
-* Le [dictionnaire](../../r4tHackathonDataBootstrap_v2.6/Dictionnaire.md)
+* Le [dictionnaire](../../references/hackathon/r4tHackathonDataBootstrap_v2.6/Dictionnaire.md)
   confirme `Colis.C01` comme UUID, le lien `ExpediteurId`, les localisations
   facultatives et les dimensions et poids des colis. `Camions` contient
   immatriculation, nom et entrepôt de rattachement, pas de capacité.
 * Le `model.xml` du
-  [BACPAC](../../r4tHackathonDataBootstrap_v2.6/r4tcolisexpressDB20261214.bacpac)
+  [BACPAC](../../references/hackathon/r4tHackathonDataBootstrap_v2.6/r4tcolisexpressDB20261214.bacpac)
   autorise les états colis `Enregistre`, `EnTransit`, `EnLivraison`, `Livre`,
   `Retourne`, `Annule`, `Perdu`. `Depose` n'en fait pas partie.
   `TentativesLivraison.C35` est un résultat distinct, dont `Livre` et `Absent`.
-* Le [script des véhicules](../../r4tHackathonDataBootstrap_v2.6/1_Entrepots_Camions.sql)
+* Le [script des véhicules](../../references/hackathon/r4tHackathonDataBootstrap_v2.6/1_Entrepots_Camions.sql)
   crée vingt-deux véhicules nommés Renault Master, sans capacité individuelle.
   Il ne suffit pas à identifier le véhicule piégé.
-* La [fiche Renault](../../Documents_v2/Renault%20Master.md) contient les
+* La [fiche Renault](../../references/hackathon/Documents_v2/Renault%20Master.md) contient les
   incohérences déjà relevées dans l'ADR-0007. Ses chiffres ne constituent pas
   un référentiel validé applicable à toute la flotte.
 

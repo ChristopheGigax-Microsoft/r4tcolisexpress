@@ -23,6 +23,20 @@ measurement remain to be verified. See the
 For local tracking of HVE skill invocations, models and token usage without
 GitHub reporting APIs, see [HVE FinOps tracking](./tools/hve-finops/README.md).
 
+## Repository layout
+
+* [`src`](./src/): npm workspace with [`frontend`](./src/frontend/),
+  [`backend`](./src/backend/) (including [SQL scripts](./src/backend/sql/)),
+  and shared [`contracts`](./src/contracts/)
+* [`infra`](./infra/): Fabric Terraform and [Docker files](./infra/docker/)
+* [`references/hackathon`](./references/hackathon/): participant brief,
+  documents, bootstrap data, and applications supplied for the hackathon
+* [`docs`](./docs/), [`specs`](./specs/) and [`tools`](./tools/): guides,
+  product specifications and local tooling
+
+Run npm commands from `src` or use `npm --prefix src` from the repository root.
+Use [Compose](./compose.yaml) from the root, alongside `.env`.
+
 ## Step 1: Deploy the environment
 
 - [Option 1: Deploy with Terraform](#option-1-deploy-with-terraform)
@@ -172,16 +186,16 @@ that includes the Apply bacpac/dacpac (Preview) wizard](https://learn.microsoft.
 
 ### Connect to the database
 
-1. Download [r4tHackathonDataBootstrap_v2.6.zip](./r4tHackathonDataBootstrap_v2.6.zip)
+1. Download [r4tHackathonDataBootstrap_v2.6.zip](./references/hackathon/r4tHackathonDataBootstrap_v2.6.zip)
    and extract its contents.
 2. In your Fabric workspace, select your SQL database, click **Open in**, and select **SSMS (SQL Server Management Studio)**:
-   ![Open in SSMS](./images/open-in-ssms.png)
+   ![Open in SSMS](./docs/images/open-in-ssms.png)
 3. Connect using Microsoft Entra authentication and the SQL connection details
    shown in Fabric. A sign in popup will appear; complete the authentication process.
 4. Verify access by running
    `SELECT DB_NAME() AS database_name, 1 AS connection_ok;`
 
-   ![Verify connection](./images/verify-connection.png)
+   ![Verify connection](./docs/images/verify-connection.png)
    **Expected result:** the query returns the database name and confirms the connection is successful with a value of 1.
 
 ### Import the schema and data in one step
@@ -193,7 +207,7 @@ and data without running the generators.
 
 1. In SSMS, right-click your empty database and select
    **Tasks → Apply bacpac/dacpac (Preview)**.
-   ![Apply bacpac](./images/apply-bacpac.png)
+   ![Apply bacpac](./docs/images/apply-bacpac.png)
 2. Select **Bacpac**, browse to `r4tColisExpressDB20261214.bacpac`, and select **Next**.
    If **Bacpac** is disabled, check that the database contains no user-defined
    objects.
@@ -223,7 +237,7 @@ EXEC sys.sp_executesql @sql;
 
 You should see something like this:
 
-![Database line items](./images/database-line-items.png)
+![Database line items](./docs/images/database-line-items.png)
 
 The total of parcels and events should match the expected counts: 4,302 parcels and 14,776 events.
 

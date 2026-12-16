@@ -168,7 +168,7 @@ satisfaite : aucun profil n'est déduit des noms. Les [indemnités v1.1](https:/
 portent sur le retard, pas une garantie générale de perte ou avarie.
 Calcul et versement restent hors premier MVP.
 
-La [fiche Renault](../../../Documents_v2/Renault%20Master.md) donne une largeur
+La [fiche Renault](../../../references/hackathon/Documents_v2/Renault%20Master.md) donne une largeur
 entre passages de roues supérieure à la largeur intérieure, et qualifie
 1 200 kg de compatible avec une limite de 1 040 kg. Les capacités doivent être
 validées avant un verdict de faisabilité. `Camions` ne les contient pas :

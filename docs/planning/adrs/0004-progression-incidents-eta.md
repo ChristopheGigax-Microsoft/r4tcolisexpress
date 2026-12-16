@@ -40,11 +40,11 @@ n'a qu'une arrivée prévue et un ordre. F09 : plusieurs colis partagent une
 
 > « C27 | DateArriveePrevue »
 >
-> Source F08 : intitulés du [dictionnaire](../../../r4tHackathonDataBootstrap_v2.6/Dictionnaire.md), EtapesTournee.
+> Source F08 : intitulés du [dictionnaire](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/Dictionnaire.md), EtapesTournee.
 
 > « Plusieurs colis au même arrêt comptent pour un seul arrêt. »
 >
-> Source C05 : demande utilisateur, section 8 ; cardinalités du [diagramme](../../../r4tHackathonDataBootstrap_v2.6/DiagrammeBase.mmd).
+> Source C05 : demande utilisateur, section 8 ; cardinalités du [diagramme](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/DiagrammeBase.mmd).
 
 > « Éviter de compter deux fois un même retard lors des recalculs. »
 >

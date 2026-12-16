@@ -41,15 +41,15 @@ F05 : les paramètres de localisation omis sont écrasés par la procédure.
 
 > « Le numéro de suivi est `Colis.C01`, de type **UUID**. »
 >
-> Source C02 : demande utilisateur, section 5 ; [dictionnaire](../../../r4tHackathonDataBootstrap_v2.6/Dictionnaire.md).
+> Source C02 : demande utilisateur, section 5 ; [dictionnaire](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/Dictionnaire.md).
 
 > « si `@EntrepotId` et `@CamionId` sont omis, leur valeur est effacée. »
 >
-> Source F05 : [guide participants](../../../r4tHackathonDataBootstrap_v2.6/GUIDE_PARTICIPANTS.md).
+> Source F05 : [guide participants](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/GUIDE_PARTICIPANTS.md).
 
 > « Le déclencheur produit déjà l’historique des changements »
 >
-> Source C03 : demande utilisateur, section 6 ; confirmé dans le [BACPAC](../../../r4tHackathonDataBootstrap_v2.6/r4tcolisexpressDB20261214.bacpac), model.xml.
+> Source C03 : demande utilisateur, section 6 ; confirmé dans le [BACPAC](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/r4tcolisexpressDB20261214.bacpac), model.xml.
 
 ## Decision Drivers
 

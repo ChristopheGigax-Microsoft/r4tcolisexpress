@@ -43,11 +43,11 @@ pas la présence du média distant.
 
 > « PreuvesLivraison → TentativesLivraison → ColisTournees → Colis »
 >
-> Source F11 : demande utilisateur section 10 ; [diagramme](../../../r4tHackathonDataBootstrap_v2.6/DiagrammeBase.mmd).
+> Source F11 : demande utilisateur section 10 ; [diagramme](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/DiagrammeBase.mmd).
 
 > « une preuve au maximum par tentative »
 >
-> Source F10 : demande utilisateur section 10 ; [BACPAC](../../../r4tHackathonDataBootstrap_v2.6/r4tcolisexpressDB20261214.bacpac), contrainte unique.
+> Source F10 : demande utilisateur section 10 ; [BACPAC](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/r4tcolisexpressDB20261214.bacpac), contrainte unique.
 
 > « Ne jamais exposer les médias par un dossier statique public. »
 >

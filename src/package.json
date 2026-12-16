@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": ["backend", "frontend", "contracts"],
   "engines": { "node": ">=22.12.0" },
   "scripts": {
     "build": "npm run build -w @r4t/contracts && npm run build -w @r4t/api && npm run build -w @r4t/web",

@@ -27,7 +27,7 @@ if (!values.apply) {
     if (before.parcels < 4302 || before.history < 14776 || before.trucks < 22 || before.warehouses !== 6) {
       throw new Error("Fabric inventory does not match the Hackathon data baseline.");
     }
-    const script = await readFile(new URL("../../../sql/cockpit-parcours.sql", import.meta.url), "utf8");
+    const script = await readFile(new URL("../sql/cockpit-parcours.sql", import.meta.url), "utf8");
     const result = z.object({ outcome: z.enum(["created", "existing"]) }).parse((await database.query(script))[0]);
     const after = await inventory();
     if (JSON.stringify(before) !== JSON.stringify(after)) throw new Error("Business inventory changed during migration.");

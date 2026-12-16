@@ -44,7 +44,7 @@ Fait vérifié F02 : le guide distingue le chemin transactionnel du chemin analy
 
 > « Un éventuel endpoint analytique peut avoir un délai de réplication et ne permet pas nécessairement les écritures. »
 >
-> Source F02 : [guide participants](../../../r4tHackathonDataBootstrap_v2.6/GUIDE_PARTICIPANTS.md).
+> Source F02 : [guide participants](../../../references/hackathon/r4tHackathonDataBootstrap_v2.6/GUIDE_PARTICIPANTS.md).
 
 > « N’introduis pas PostgreSQL ni une seconde source de vérité pour les colis. »
 >
