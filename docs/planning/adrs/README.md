@@ -89,6 +89,16 @@ dimensionnement ou estimation budgétaire n'est inventée.
 Le parcours d'implémentation et les critères de démonstration figurent dans
 l'ADR-0007. Ce registre ne déclenche pas l'implémentation.
 
+## Complément de spécification du jury
+
+Le [complément du 15 décembre 2026](../complement-specification-jury.md)
+ajoute les exigences prioritaires de recherche de colis et d'expéditeurs,
+de capacité du petit véhicule et de distinction entre « livré » et « déposé »,
+avec huit scénarios d'acceptation. Il complète la spécification initiale sans
+remplacer les ADR ni transformer les hypothèses métier en décisions acceptées.
+L'identité des objets piégés, les capacités et les règles de dépôt restent
+à confirmer sur les sources autorisées.
+
 ## Gouvernance et transmissions
 
 Les sept ADR créent du travail planifiable : une transmission RPI est pertinente

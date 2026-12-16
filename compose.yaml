@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    environment:
+      SQL_SERVER: ${SQL_SERVER:?Configure SQL_SERVER in .env}
+      SQL_DATABASE: ${SQL_DATABASE:?Configure SQL_DATABASE in .env}
+      SQL_PORT: ${SQL_PORT:-1433}
+      # Container uses a deliberately provisioned workload identity, not host CLI tokens.
+      SQL_AUTH_MODE: default
+      HOST: 0.0.0.0
+      ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
+      ENTRA_API_AUDIENCE: ${ENTRA_API_AUDIENCE:-}
+      ENTRA_SPA_CLIENT_ID: ${ENTRA_SPA_CLIENT_ID:-}
+      ENTRA_REQUIRED_SCOPE: ${ENTRA_REQUIRED_SCOPE:-Cockpit.Access}
+      R4T_EVENTS_API_KEY: ${R4T_EVENTS_API_KEY:-}
+      COCKPIT_RUN_ENABLED: ${COCKPIT_RUN_ENABLED:-false}
+      COCKPIT_TRAVEL_MINUTES: ${COCKPIT_TRAVEL_MINUTES:-8}
+      COCKPIT_SERVICE_MINUTES: ${COCKPIT_SERVICE_MINUTES:-4}
+      COCKPIT_WINDOW_MINUTES: ${COCKPIT_WINDOW_MINUTES:-10}
+    expose: ["3001"]
+    volumes: ["proof-media:/app/.private/media"]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  web:
+    build:
+      context: .
+      target: web
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: ["api"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  proof-media:

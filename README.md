@@ -6,6 +6,20 @@ description: Deploy the Fabric environment, prepare hackathon data and track loc
 Welcome to the Ready4Tech hackathon. Follow this guide to create your
 Microsoft Fabric environment and prepare the challenge data.
 
+For the React/Express Cockpit connected to the existing SQL database, see
+[Démarrer le Cockpit R4T](./docs/cockpit-demarrage.md).
+For the implemented features and the client-agent ecosystem, see the
+[specifications and high-level architecture](./specs/README.md).
+The priority demo connects parcel assignment, driver departure, stop
+progress, delay reporting, a private delivery photo and public tracking.
+The employee portal also offers postal-sector tour proposals with explicit
+confirmation and local French speech for drivers. The client section is no
+longer shown in the portal; public tracking APIs remain available.
+The SQL scenario was exercised on Fabric and rolled back so the demo remains
+available. Interactive employee sign-in and the five-second browser
+measurement remain to be verified. See the
+[progress and blocker report](./docs/cockpit-avancement-blocages.md).
+
 For local tracking of HVE skill invocations, models and token usage without
 GitHub reporting APIs, see [HVE FinOps tracking](./tools/hve-finops/README.md).
 

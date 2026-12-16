@@ -1,0 +1,29 @@
+{
+  "name": "r4t-cockpit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "build": "npm run build -w @r4t/contracts && npm run build -w @r4t/api && npm run build -w @r4t/web",
+    "typecheck": "npm run build -w @r4t/contracts && npm run typecheck --workspaces --if-present && tsc -p tsconfig.tests.json",
+    "test": "npm run build -w @r4t/contracts && vitest run",
+    "dev:api": "npm run build -w @r4t/contracts && npm run dev -w @r4t/api",
+    "dev:web": "npm run dev -w @r4t/web",
+    "start": "npm run start -w @r4t/api",
+    "verify:sql": "npm run build -w @r4t/contracts && npm run verify:sql -w @r4t/api",
+    "verify:transit": "npm run build -w @r4t/contracts && npm run verify:transit -w @r4t/api --",
+    "verify:planning": "npm run build -w @r4t/contracts && npm run verify:planning -w @r4t/api --"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.0",
+    "@types/supertest": "^6.0.3",
+    "jsdom": "^26.1.0",
+    "supertest": "^7.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.0"
+  }
+}

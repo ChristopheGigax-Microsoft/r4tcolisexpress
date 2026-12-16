@@ -15,3 +15,15 @@ crash.*.log
 
 # Local Copilot telemetry and HVE FinOps reports
 .hve-finops/
+
+# Cockpit dependencies, local configuration and private runtime data
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+apps/*/.env.local
+.private/
+playwright-report/
+test-results/

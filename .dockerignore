@@ -1,0 +1,14 @@
+.git
+.github
+.copilot-tracking
+node_modules
+**/node_modules
+**/dist
+.env
+.env.*
+.private
+Documents_v2*
+r4tHackathonDataBootstrap_v2.6*
+r4tColisExpressApp*
+*.pdf
+.hve-finops
